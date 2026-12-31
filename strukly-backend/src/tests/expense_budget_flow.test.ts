@@ -35,9 +35,8 @@ describe("Expense Budget Flow", () => {
   const currentMonth = now.getUTCMonth() + 1;
   const currentYear = now.getUTCFullYear();
   
-  // Create a previous month date
-  const prevMonthDate = new Date(now);
-  prevMonthDate.setMonth(prevMonthDate.getMonth() - 1);
+  // Create a previous month date safely in UTC (avoid day-of-month overflow on the 29th-31st)
+  const prevMonthDate = new Date(Date.UTC(currentYear, currentMonth - 2, 15));
 
 
   beforeEach(() => {
